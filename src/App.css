@@ -1,38 +1,234 @@
-.App {
-  text-align: center;
+/* Global */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  padding: 20px;
+  margin: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Main container */
+.app-container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+  animation: fadeIn 0.5s ease-in-out;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.filters {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  gap: 10px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin: 15px 0;
+}
+
+.filters button {
+  padding: 8px 12px;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.filters button.active {
+  background: #28a745;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.filters button:hover {
+  background: #ccc;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.search-bar {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+
+/* Title */
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Task form */
+.todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.todo-form input:focus {
+  outline: none;
+  border-color: #ff7e5f;
+  box-shadow: 0px 0px 6px rgba(255, 126, 95, 0.5);
+}
+
+.todo-form button {
+  padding: 10px 15px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.todo-form button:hover {
+  background: linear-gradient(135deg, #feb47b, #ff7e5f);
+  transform: scale(1.05);
+}
+
+/* Task list */
+.todo-list {
+  margin-top: 20px;
+}
+
+/* Single task item */
+.todo-item {
+  display: flex;
+  align-items: left;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #f9f9f9;
+  transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+  background: #fff2e6;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.05);
+}
+
+.todo-item span {
+  flex: 1;
+  cursor: pointer;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.todo-item .completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Edit input */
+.edit-input {
+  flex: 1;
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* Buttons inside task */
+.todo-item button {
+  padding: 5px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.todo-item button:first-of-type {
+  background: #3498db;
+  color: white;
+}
+
+.todo-item button:first-of-type:hover {
+  background: #2980b9;
+}
+
+.todo-item button:last-of-type {
+  background: #e74c3c;
+  color: white;
+}
+
+.todo-item button:last-of-type:hover {
+  background: #c0392b;
+}
+
+/* Empty text */
+.empty {
+  text-align: center;
+  color: gray;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive for mobile */
+@media (max-width: 500px) {
+  .todo-form {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+  .todo-form button {
+    width: 100%;
   }
+  .todo-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .todo-item button {
+    width: 100%;
+    margin-top: 5px;
+  }
+}
+
+
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-btn {
+  padding: 10px;
+  font-size: 18px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #0056b3;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 16px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.task-counter {
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: bold;
 }
